@@ -1,0 +1,96 @@
+.skills-page {
+  padding: 5rem 6rem;
+}
+
+/* TITLE */
+.skills-title {
+  font-size: 2.7rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: var(--title);
+  position: relative;
+}
+
+/* underline */
+.skills-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--blue);
+  margin-top: 8px;
+}
+
+/* GRID */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.8rem;
+}
+
+/* CARD */
+.skill-item {
+  padding: 1.5rem;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+
+  text-align: center;
+  cursor: pointer;
+
+  opacity: 0;
+  transform: translateY(30px);
+
+  transition: all 0.1s ease;
+}
+
+/* WHEN APPEAR (AOS) */
+.skill-item.aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HOVER */
+.skill-item:hover {
+  transform: translateY(-8px) scale(1.03);
+
+  border-color: rgba(93, 188, 252, 0.4);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(93, 188, 252, 0.15);
+}
+
+/* ICON */
+.skill-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.7rem;
+  color: var(--subtitle);
+
+  transition: 0.3s;
+}
+
+.skill-item:hover .skill-icon {
+  color: var(--blue);
+  transform: scale(1.2);
+}
+
+/* TEXT */
+.skill-name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--title);
+  transition: 0.3s;
+}
+
+.skill-item:hover .skill-name {
+  color: var(--blue);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .skills-page {
+    padding: 3rem;
+  }
+}

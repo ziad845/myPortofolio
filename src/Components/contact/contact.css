@@ -1,0 +1,149 @@
+.contact-us {
+  padding: 5rem 6rem;
+}
+
+/* TITLE */
+.contact-us .title {
+  font-size: 2.7rem;
+  font-weight: 700;
+  color: var(--title);
+}
+
+.contact-us .sub-title {
+  color: var(--subtitle);
+  margin: 1rem 0 2rem;
+}
+
+/* LAYOUT */
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* =========================
+   FORM
+========================= */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* FIELD */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field label {
+  color: var(--subtitle);
+  font-size: 0.9rem;
+}
+
+/* INPUT */
+.field input,
+.field textarea {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+
+  color: var(--title);
+  font-size: 0.95rem;
+
+  transition: 0.3s;
+}
+
+/* focus glow 🔥 */
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: rgba(93,188,252,0.4);
+
+  box-shadow:
+    0 0 0 2px rgba(93,188,252,0.1),
+    0 0 20px rgba(93,188,252,0.15);
+}
+
+/* textarea */
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* =========================
+   BUTTON 🔥
+========================= */
+.submit {
+  padding: 0.9rem;
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, var(--blue), #3a8bfd);
+  color: white;
+
+  border: none;
+  cursor: pointer;
+
+  font-weight: 500;
+
+  transition: 0.3s;
+}
+
+/* hover */
+.submit:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 25px rgba(93,188,252,0.3),
+    0 0 15px rgba(93,188,252,0.2);
+}
+
+/* click */
+.submit:active {
+  transform: scale(0.97);
+}
+
+/* =========================
+   SUCCESS MESSAGE
+========================= */
+.success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blue);
+  font-size: 0.9rem;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+.animation {
+  display: flex;
+  justify-content: center;
+}
+
+.contact-animation {
+  width: 100%;
+  max-width: 350px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .contact-us {
+    padding: 3rem;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .animation {
+    display: none;
+  }
+}

@@ -1,0 +1,240 @@
+/* =========================
+   HEADER BASE
+========================= */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+  
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  
+    padding: 1rem 2.5rem;
+  }
+  
+  /* =========================
+     LOGO
+  ========================= */
+  .logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+  
+  .logo span {
+    color: var(--blue);
+  }
+  
+  /* =========================
+     NAV
+  ========================= */
+  .header nav {
+    justify-self: center;
+    border-radius: 50px;
+    padding: 0.6rem 1.5rem;
+  }
+  
+  /* =========================
+     DARK MODE (SOLID 🔥)
+  ========================= */
+  .dark .header {
+    background: #0f1117;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  
+  .dark .header nav {
+    background: #161a23;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  
+  .dark .header ul li a {
+    color: #a1a1aa;
+  }
+  
+  /* =========================
+     LIGHT MODE (CLEAN 👑)
+  ========================= */
+  .light .header {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  }
+  
+  .light .header nav {
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.08);
+  
+    border-radius: 50px;
+    padding: 0.6rem 1.6rem;
+  
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+  }
+  
+  .light .header ul li a {
+    color: #555;
+  }
+  
+  /* =========================
+     LINKS
+  ========================= */
+  .header ul.flex {
+    gap: 20px;
+  }
+  
+  .header ul li a {
+    position: relative;
+    font-size: 0.9rem;
+    transition: 0.3s;
+  }
+  
+  .header ul li a:hover,
+  .header ul li a.active {
+    color: var(--blue);
+  }
+  
+  /* underline animation */
+  .header ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+  
+    width: 0%;
+    height: 2px;
+  
+    background: var(--blue);
+    transition: 0.3s;
+  }
+  
+  .header ul li a:hover::after,
+  .header ul li a.active::after {
+    width: 100%;
+  }
+  
+  /* =========================
+     RIGHT SIDE
+  ========================= */
+  .right-actions {
+    justify-self: end;
+    display: flex;
+    gap: 10px;
+  }
+  
+  /* ICON BUTTONS */
+  .icon-menu,
+  .mode {
+    width: 42px;
+    height: 42px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    border-radius: 50%;
+    transition: 0.3s;
+  }
+  
+  /* DARK */
+  .dark .icon-menu,
+  .dark .mode {
+    background: #161a23;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #a1a1aa;
+  }
+  
+  /* LIGHT */
+  .light .icon-menu,
+  .light .mode {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08);
+    color: #555;
+  
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+  
+  .icon-menu:hover,
+  .mode:hover {
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+  
+  /* =========================
+     MOBILE
+  ========================= */
+  .menu {
+    display: none;
+  }
+  
+  @media (max-width: 700px) {
+    .header nav {
+      display: none;
+    }
+  
+    .menu {
+      display: flex;
+    }
+  }
+  
+  /* =========================
+     MOBILE MENU
+  ========================= */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+  
+    display: flex;
+    justify-content: center;
+  }
+  
+  .mobile-menu {
+    margin-top: 80px;
+    width: 85%;
+    max-width: 320px;
+  
+    background: var(--secondary);
+    border: 1px solid var(--border);
+  
+    border-radius: 20px;
+    padding: 1.2rem;
+  }
+  
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  
+  .mobile-menu ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .mobile-menu li {
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .mobile-menu li:last-child {
+    border: none;
+  }
+  
+  .mobile-menu a {
+    display: block;
+    padding: 0.9rem 0;
+    color: var(--subtitle);
+  }
+  
+  .mobile-menu a:hover {
+    color: var(--blue);
+    transform: translateX(5px);
+  }
+  
+  /* FIX CONTENT */
+  body {
+    padding-top: 90px;
+  }
